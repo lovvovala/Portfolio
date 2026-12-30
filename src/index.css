@@ -35,6 +35,14 @@
   body {
     overflow-x: hidden;
   }
+
+  #tentang,
+  #skill,
+  #karya,
+  #tulisan,
+  #kontak {
+    scroll-margin-top: 96px;
+  }
 }
 
 .hero-ocean-gradient {
