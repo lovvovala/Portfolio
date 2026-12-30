@@ -93,6 +93,13 @@
     drop-shadow(0 18px 34px rgba(18, 40, 75, 0.38));
 }
 
+@media (max-width: 767px) {
+  .character-mobile-fade {
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 85%, transparent 100%);
+  }
+}
+
 .kontak-gradient-panel {
   background: linear-gradient(135deg, #12284B 0%, #0055A0 52%, #D56B7A 100%);
 }

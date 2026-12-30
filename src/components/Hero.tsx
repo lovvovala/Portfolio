@@ -22,7 +22,7 @@ export function Hero({ onOpenContact }: HeroProps) {
         className="hero-glow-matcha pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full"
       />
 
-      <main className="relative z-20 flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-between pt-24 sm:pt-28 lg:pt-32">
+      <main className="relative z-20 flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-start md:justify-between pt-[100px] sm:pt-28 lg:pt-32">
         <div className="w-full flex flex-col">
           <div className="relative z-30 w-full grid grid-cols-12 items-start gap-4 sm:gap-6">
             <div className="col-span-12 md:col-span-5 flex flex-col items-start gap-2">
@@ -61,14 +61,16 @@ export function Hero({ onOpenContact }: HeroProps) {
           </div>
         </div>
 
-        <div className="relative z-20 flex justify-center mt-2 md:mt-0 md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0">
-          <SafeImage
-            src={PORTFOLIO_ASSETS.heroCutout}
-            alt="Karakter 3D Rachmah Nur Chotimah (Rahma)"
-            fallbackTitle="Rahma"
-            fallbackClassName="rounded-t-full bg-deep-ocean/40 text-cream h-[380px] w-[280px]"
-            className="character-cutout h-[390px] sm:h-[470px] md:h-[520px] lg:h-[620px] w-auto object-contain object-bottom select-none -mb-6 sm:-mb-4"
-          />
+        <div className="relative z-20 flex justify-center -mt-11 sm:-mt-12 md:mt-0 md:pointer-events-none md:absolute md:inset-x-0 md:bottom-0">
+          <div className="character-mobile-fade inline-flex justify-center max-w-full px-2 pt-1 md:p-0">
+            <SafeImage
+              src={PORTFOLIO_ASSETS.heroCutout}
+              alt="Karakter 3D Rachmah Nur Chotimah (Rahma)"
+              fallbackTitle="Rahma"
+              fallbackClassName="rounded-t-full bg-deep-ocean/40 text-cream h-[350px] w-[240px]"
+              className="character-cutout h-[350px] sm:h-[400px] md:h-[520px] lg:h-[620px] w-auto max-w-full object-contain object-bottom select-none mb-0 md:-mb-4"
+            />
+          </div>
         </div>
 
         <div className="relative z-30 w-full grid grid-cols-12 items-end gap-6 pb-20 sm:pb-24 pt-4 md:pt-28 lg:pt-36">

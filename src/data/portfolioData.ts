@@ -364,7 +364,7 @@ export const DESIGN_GALLERY: DesignGalleryItem[] = [
     type: 'UI Design',
     description:
       'Eksplorasi tampilan pemutar musik desktop dengan panel lirik sinkron, kontrol pemutaran, dan daftar lagu berikutnya.',
-    image: '/assets/aistudio/UI_Design_-_Music_Player_2ae6656c.jpg',
+    image: '/assets/aistudio/image_c1f67733.png',
     alt: 'Desain antarmuka Music Player dengan lirik dan antrean lagu',
   },
   {
@@ -692,10 +692,10 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'music-player-ui',
-    image: '/assets/aistudio/UI_Design_-_Music_Player_2ae6656c.jpg',
+    image: '/assets/aistudio/image_c1f67733.png',
     imageAlt: 'Desain antarmuka Music Player dengan lirik dan daftar lagu',
     imageFit: 'contain',
-    imageBg: 'bg-[#5B6053]',
+    imageBg: 'bg-cream',
     title: 'Music Player',
     subtitle: 'Desain Antarmuka Pemutar Musik dengan Lirik Sinkron',
     categories: ['desain'],
