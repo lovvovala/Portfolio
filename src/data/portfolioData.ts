@@ -131,10 +131,11 @@ export interface ContactChannel {
   id: string;
   label: string;
   value: string;
-  href: string;
+  href?: string;
   iconBg: string;
   icon: 'mail' | 'linkedin' | 'github' | 'phone';
   copyable?: boolean;
+  isWhatsApp?: boolean;
 }
 
 export const PORTFOLIO_ASSETS = {
@@ -180,7 +181,7 @@ export const PROFILE = {
   heroTitle: 'PORTFOLIO',
   statusLabel: 'Terbuka Magang',
   location: 'Malang, Jawa Timur',
-  phoneDisplay: '+62 831-4943-5117',
+  phoneDisplay: '+62 8••-••••-••••',
   email: 'rachmahnurchotimah@gmail.com',
   education: {
     program: 'D-4 Sistem Informasi Bisnis',
@@ -1019,9 +1020,9 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
   {
     id: 'whatsapp',
     label: 'WhatsApp',
-    value: '+62 831-4943-5117',
-    href: 'https://wa.me/6283149435117',
+    value: '+62 8••-••••-••••',
     iconBg: 'bg-secondary text-deep-ocean',
     icon: 'phone',
+    isWhatsApp: true,
   },
 ];

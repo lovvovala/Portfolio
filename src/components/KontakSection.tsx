@@ -27,6 +27,22 @@ function ChannelIcon({ icon }: { icon: ContactChannel['icon'] }) {
   return <MessageCircle className="w-5 h-5" aria-hidden="true" />;
 }
 
+function openWhatsApp() {
+  const country = '62';
+  const prefix = '831';
+  const mid = '4943';
+  const end = '5117';
+  const message = encodeURIComponent('Halo Rahma, aku lihat portfolio-mu');
+  const url = `https://wa.me/${country}${prefix}${mid}${end}?text=${message}`;
+  const tempLink = document.createElement('a');
+  tempLink.href = url;
+  tempLink.target = '_blank';
+  tempLink.rel = 'noopener noreferrer';
+  document.body.appendChild(tempLink);
+  tempLink.click();
+  document.body.removeChild(tempLink);
+}
+
 export function KontakSection({ onOpenContact, onCopyEmail }: KontakSectionProps) {
   return (
     <section id="kontak" className="bg-surface text-on-surface w-full">
@@ -89,6 +105,38 @@ export function KontakSection({ onOpenContact, onCopyEmail }: KontakSectionProps
                     </div>
                     <Copy
                       className="w-4 h-4 text-on-surface/70 shrink-0 transition-transform duration-200 group-hover:scale-110 group-hover:text-primary"
+                      aria-hidden="true"
+                    />
+                  </button>
+                );
+              }
+
+              if (channel.isWhatsApp) {
+                return (
+                  <button
+                    key={channel.id}
+                    type="button"
+                    onClick={openWhatsApp}
+                    aria-label="Hubungi Rahma lewat WhatsApp"
+                    className="group bg-surface-card text-on-surface rounded-2xl p-4 flex items-center justify-between gap-3 text-left transition-transform duration-200 hover:-translate-y-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className={`inline-flex items-center justify-center w-10 h-10 rounded-full shrink-0 ${channel.iconBg}`}
+                      >
+                        <ChannelIcon icon={channel.icon} />
+                      </span>
+                      <div className="flex flex-col min-w-0">
+                        <span className="font-label text-xs font-semibold text-primary tracking-wide">
+                          {channel.label}
+                        </span>
+                        <span className="font-body text-sm text-on-surface font-semibold truncate">
+                          {channel.value}
+                        </span>
+                      </div>
+                    </div>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-on-surface/70 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
                       aria-hidden="true"
                     />
                   </button>
