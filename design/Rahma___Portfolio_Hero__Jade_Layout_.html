@@ -1,0 +1,800 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahma — Portfolio Hero (Jade Layout)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="77192f10c4de5294===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0055A0',
+        'on-primary': '#FFFFFF',
+        'secondary': '#F7C6CF',
+        'on-secondary': '#12284B',
+        'tertiary': '#A8C9A0',
+        'on-tertiary': '#12284B',
+        'neutral': '#FFF8E7',
+        'surface': '#FFF8E7',
+        'surface-card': '#FFFFFF',
+        'on-surface': '#12284B',
+        'deep-ocean': '#12284B',
+        'bluebird': '#438BC4',
+        'clear-sky': '#8CC1E9',
+        'berry': '#D56B7A',
+        'leaf': '#6E7F5E',
+        'cream': '#FFF6EE',
+        'clay': '#E2DED6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '32px',
+        'xl': '64px',
+        'section': '112px',
+        'gutter': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bebas Neue"', 'sans-serif'],
+        'headline': ['"Bebas Neue"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['112px', { lineHeight: '0.95', letterSpacing: '0.01em', fontWeight: '400' }],
+        'headline-lg': ['56px', { lineHeight: '1', letterSpacing: '0.02em', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '1.3', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '1.7', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
+        'label': ['13px', { lineHeight: '1.2', letterSpacing: '0.12em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '400ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .hero-ocean-gradient {
+      background: linear-gradient(135deg, #12284B 0%, #0055A0 55%, #438BC4 100%);
+      background-size: 140% 140%;
+      animation: oceanShift 18s ease-in-out infinite alternate;
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-glow-pink {
+      background: #F7C6CF;
+      filter: blur(120px);
+      opacity: 0.25;
+    }
+
+    .hero-glow-matcha {
+      background: #A8C9A0;
+      filter: blur(120px);
+      opacity: 0.25;
+    }
+
+    .jade-portfolio-word {
+      font-size: clamp(120px, 21.5vw, 285px);
+      line-height: 0.84;
+      letter-spacing: 0.015em;
+    }
+
+    .jade-subtitle-word {
+      font-size: clamp(32px, 4.6vw, 60px);
+      line-height: 0.92;
+      letter-spacing: 0.03em;
+    }
+
+    .rahma-script {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: clamp(64px, 9vw, 128px);
+      line-height: 0.85;
+      transform: rotate(-8deg);
+    }
+
+    .character-cutout {
+      height: clamp(460px, 68vh, 660px);
+      width: auto;
+      filter:
+        drop-shadow(1.5px 0 0 #FFFFFF)
+        drop-shadow(-1.5px 0 0 #FFFFFF)
+        drop-shadow(0 1.5px 0 #FFFFFF)
+        drop-shadow(0 -1.5px 0 #FFFFFF)
+        drop-shadow(0 16px 32px rgba(18, 40, 75, 0.35));
+    }
+
+    .kontak-gradient-panel {
+      background: linear-gradient(135deg, #12284B 0%, #0055A0 52%, #F7C6CF 100%);
+    }
+
+    @keyframes oceanShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-ocean-gradient {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-deep-ocean text-cream font-body antialiased">
+  <div class="hero-ocean-gradient relative min-h-screen w-full overflow-hidden flex flex-col justify-between">
+    <!-- Decorative Soft Pink & Matcha Glows (kept apart so they never mix directly) -->
+    <div aria-hidden="true" class="hero-glow-pink pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full"></div>
+    <div aria-hidden="true" class="hero-glow-matcha pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full"></div>
+
+    <!-- Floating Glass Pill Navbar -->
+    <header class="relative z-40 w-full px-lg pt-lg flex justify-center">
+      <nav aria-label="Navigasi utama" class="glass-pill rounded-full pl-lg pr-sm py-sm flex items-center justify-between gap-lg w-full max-w-4xl">
+        <a href="#top" class="inline-flex items-center font-headline text-headline-md text-cream tracking-wider leading-none hover:text-secondary transition-colors duration-state-change ease-state-change shrink-0">
+          <span data-design-text-token="headline-md" class="leading-none">RAHMA</span>
+        </a>
+
+        <ul class="flex items-center gap-lg">
+          <li class="flex items-center">
+            <a href="#tentang" class="inline-flex items-center font-label text-label text-cream leading-none hover:text-secondary uppercase tracking-widest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label" class="leading-none">Tentang</span>
+            </a>
+          </li>
+          <li class="flex items-center">
+            <a href="#skill" class="inline-flex items-center font-label text-label text-cream leading-none hover:text-secondary uppercase tracking-widest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label" class="leading-none">Skill</span>
+            </a>
+          </li>
+          <li class="flex items-center">
+            <a href="#karya" class="inline-flex items-center font-label text-label text-cream leading-none hover:text-secondary uppercase tracking-widest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label" class="leading-none">Karya</span>
+            </a>
+          </li>
+          <li class="flex items-center">
+            <a href="#tulisan" class="inline-flex items-center font-label text-label text-cream leading-none hover:text-secondary uppercase tracking-widest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label" class="leading-none">Tulisan</span>
+            </a>
+          </li>
+          <li class="flex items-center">
+            <a href="#kontak" class="inline-flex items-center font-label text-label text-cream leading-none hover:text-secondary uppercase tracking-widest transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label" class="leading-none">Kontak</span>
+            </a>
+          </li>
+        </ul>
+
+        <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-xs bg-tertiary text-on-tertiary px-md py-xs rounded-full font-label text-label leading-none uppercase tracking-widest shrink-0">
+          <span class="material-symbols-outlined text-body-md leading-none" aria-hidden="true">waving_hand</span>
+          <span data-design-text-token="label" class="leading-none">Terbuka Magang</span>
+        </span>
+      </nav>
+    </header>
+
+    <!-- Jade-Inspired Full-Width Hero Stage -->
+    <main id="top" class="relative z-20 flex-1 w-full max-w-7xl mx-auto px-lg flex flex-col justify-between">
+      <!-- Top Section: Role Blocks 48px Below Navbar + Hero Typography 32px Below Role Blocks -->
+      <div class="w-full flex flex-col pt-12">
+        <!-- Left & Right Role Blocks -->
+        <div class="relative z-30 w-full grid grid-cols-12 items-start gap-gutter">
+          <div class="col-span-12 md:col-span-5 flex flex-col items-start gap-sm">
+            <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-xs bg-secondary text-on-secondary px-md py-xs rounded-full font-label text-label uppercase tracking-widest">
+              <span data-design-text-token="label">WEB DEVELOPER · DESIGNER</span>
+            </span>
+            <p class="font-body text-body-md text-cream">
+              <span data-design-text-token="body-md">Merancang antarmuka bersih &amp; web yang responsif.</span>
+            </p>
+          </div>
+
+          <div class="hidden md:block md:col-span-2"></div>
+
+          <div class="col-span-12 md:col-span-5 flex flex-col items-start md:items-end text-left md:text-right gap-sm">
+            <span data-component-id="chip-writing" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-xs bg-tertiary text-on-tertiary px-md py-xs rounded-full font-label text-label uppercase tracking-widest">
+              <span data-design-text-token="label">WRITER · STORYTELLER</span>
+            </span>
+            <p class="font-body text-body-md text-cream">
+              <span data-design-text-token="body-md">Menulis catatan desain, UI, dan cerita teknologi.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- "Rahma's" + Giant Single-Line "PORTFOLIO" Starting ~32px Below Role Blocks -->
+        <div class="relative w-full flex flex-col mt-lg">
+          <div class="relative z-30 w-full flex items-center justify-start px-sm">
+            <span class="rahma-script text-secondary select-none -mb-md">
+              <span data-design-text-token="script">Rahma&#39;s</span>
+            </span>
+          </div>
+
+          <div class="relative z-10 w-full flex justify-center">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display" class="jade-portfolio-word font-display text-cream uppercase text-center select-none w-full">PORTFOLIO</h1>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Intro Copy (Left) + Action Buttons (Right), Flanking the Character Above Waves -->
+      <div class="relative z-30 w-full grid grid-cols-12 items-end gap-gutter pb-20 pt-lg">
+        <div class="col-span-12 md:col-span-4">
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-cream text-pretty max-w-sm">
+            Anak IT yang hobi bikin antarmuka estetik, bangun website interaktif, dan nulis cerita seru seputar produk digital.
+          </p>
+        </div>
+
+        <div class="hidden md:block md:col-span-3"></div>
+
+        <div class="col-span-12 md:col-span-5 flex flex-wrap items-center justify-start md:justify-end gap-sm">
+          <!-- COMPONENT: button-primary -->
+          <a href="#karya" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm bg-secondary text-on-secondary hover:bg-tertiary hover:text-on-tertiary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream px-lg py-md rounded-full font-label text-label uppercase tracking-widest transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label">Lihat karyaku</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_downward</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#kontak" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="bg-deep-ocean/70 border border-cream/35 inline-flex items-center justify-center gap-sm text-cream hover:bg-deep-ocean/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream px-lg py-md rounded-full font-label text-label uppercase tracking-widest transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label">Hubungi aku</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">mail</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Large Center Half-Body Character in Front of Middle Letters, Head Below Role Blocks, Bottom Edge Touching Hero Bottom -->
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC_xrFJA5T6O4tfMvg3WnDbGaFt_qhK6TN11sF75nPGuVSVodEX8kqRqaiAlcqDhiwVuZf_YPRG-vKhKgqy1U_4jKVa5snKO746LUEsqAcFdPZm5zx2Nre2ulmw8hMEJXgjxKfKfCmlo1m4z1p7qgkqCKM-Zm4MaTL0shfj_CTAA5o6NWQmK3dL63OKLIdCHrh-ykFLCV0ZKTxEwuiRmb6wwPi3lrP4iOns06JGeSYTMgwgoPp7KrguJc" alt="Karakter 3D Rahma" class="character-cutout object-contain object-bottom select-none" data-stitch-original-src="a66dabac1adf0ed2===../../uploads/image-85f724.png">
+      </div>
+    </main>
+
+    <!-- Thin Layered Ocean Wave Shapes at the Bottom, In Front of Character's Lower Edge -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-30 w-full leading-none">
+      <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-16 block" preserveAspectRatio="none">
+        <path d="M0 36C220 12 460 58 720 34C980 10 1220 52 1440 28V72H0V36Z" fill="#8CC1E9" fill-opacity="0.16"></path>
+        <path d="M0 46C260 66 520 22 780 44C1040 66 1260 28 1440 42V72H0V46Z" fill="#FFF8E7" fill-opacity="0.22"></path>
+        <path d="M0 56C280 40 540 68 820 52C1080 38 1280 62 1440 52V72H0V56Z" fill="#FFF8E7"></path>
+        <path d="M0 36C220 12 460 58 720 34C980 10 1220 52 1440 28" stroke="#FFF6EE" stroke-opacity="0.35" stroke-width="1.25"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 01 Tentang (Cream Background) -->
+  <section id="tentang" class="bg-surface text-on-surface w-full">
+    <div class="max-w-6xl mx-auto px-lg py-section grid grid-cols-12 items-center gap-xl">
+      <!-- Photo -->
+      <div class="col-span-12 md:col-span-5">
+        <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" class="rounded-lg overflow-hidden bg-surface-card border border-clay shadow-xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCinaNP1AZomFu9pNPXOjofB7RZn7bzQ3Afqq37bNNSkJinU7Xs23Ct8qzf7tSgvdis623XrSK-3pZdlqhkgo0PbWud5YxGG4sOkUrD_kjhrzzhe-tV8XkBsx_gaIM4FcoqoaeuosB86OYKYcli9eMz-leBvBK_Z6DT-VFAQLNuvDJZ9NCEMyOUbVXqFTSEv9QDz1IijPpGlxRzqMvAtWyXxN4GvmZ2mZeNb6GOwNH9BEFKbRLNPH2yk-Q" alt="Karakter 3D Rahma" class="w-full h-96 object-cover" data-stitch-original-src="405e892343e3eea8===../../uploads/image-ef2902.png">
+        </div>
+      </div>
+
+      <!-- Short Bio -->
+      <div class="col-span-12 md:col-span-7 flex flex-col items-start gap-lg">
+        <div class="flex items-baseline gap-md">
+          <span class="font-display text-headline-lg text-primary leading-none" data-design-text-token="headline-lg">01</span>
+          <h2 class="font-headline text-headline-lg text-on-surface leading-none" data-design-text-token="headline-lg">TENTANG</h2>
+        </div>
+
+        <div class="flex flex-col gap-md">
+          <p class="font-body text-body-lg text-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+            Hai! Aku Rahma, mahasiswa IT yang suka menjembatani logika kode dan rasa visual. Buatku, produk digital yang baik itu terasa ringan dipakai, jelas alurnya, dan punya cerita di balik setiap layarnya.
+          </p>
+          <p class="font-body text-body-md text-on-surface max-w-prose text-pretty" data-design-text-token="body-md">
+            Selain merancang antarmuka di Figma dan membangun web dengan Tailwind CSS, aku juga aktif menulis catatan desain dan artikel teknologi dengan bahasa yang santai.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="inline-flex items-center gap-xs bg-secondary text-on-secondary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Anak IT &amp; Desainer</span>
+          <span class="inline-flex items-center gap-xs bg-clear-sky text-deep-ocean px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Frontend Enthusiast</span>
+          <span class="inline-flex items-center gap-xs bg-tertiary text-on-tertiary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Penulis Lepas</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Wave Divider: Cream -> Deep Ocean -->
+  <div aria-hidden="true" class="bg-surface w-full leading-none">
+    <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-14 block" preserveAspectRatio="none">
+      <path d="M0 24C280 52 560 4 840 28C1100 50 1280 14 1440 26V56H0V24Z" fill="#12284B"></path>
+      <path d="M0 24C280 52 560 4 840 28C1100 50 1280 14 1440 26" stroke="#8CC1E9" stroke-opacity="0.35" stroke-width="1.25"></path>
+    </svg>
+  </div>
+
+  <!-- 02 Skill (Deep Ocean Background + Three Rounded Cards) -->
+  <section id="skill" class="bg-deep-ocean text-cream w-full">
+    <div class="max-w-6xl mx-auto px-lg py-section flex flex-col gap-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+        <div class="flex items-baseline gap-md">
+          <span class="font-display text-headline-lg text-secondary leading-none" data-design-text-token="headline-lg">02</span>
+          <h2 class="font-headline text-headline-lg text-cream leading-none" data-design-text-token="headline-lg">SKILL</h2>
+        </div>
+
+        <p class="font-body text-body-md text-cream max-w-md text-pretty" data-design-text-token="body-md">
+          Tiga bidang utama yang paling sering kupakai saat mengerjakan proyek kuliah, magang, maupun eksplorasi pribadi.
+        </p>
+      </div>
+
+      <!-- Three Rounded Cards: Desain (Pink), Web & Database (Sky Blue), Penulisan (Matcha) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-stretch">
+        <!-- Card 1: Desain (Pink) -->
+        <article class="bg-secondary text-on-secondary rounded-lg p-lg h-full flex flex-col justify-between gap-lg transition-transform duration-state-change ease-state-change hover:-translate-y-1.5">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-card text-on-secondary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">palette</span>
+              </span>
+              <span class="font-label text-label text-on-secondary uppercase tracking-widest" data-design-text-token="label">01 / VISUAL</span>
+            </div>
+
+            <h3 class="font-body text-headline-md text-on-secondary" data-design-text-token="headline-md">Desain</h3>
+
+            <p class="font-body text-body-md text-on-secondary text-pretty" data-design-text-token="body-md">
+              Merancang sistem desain yang konsisten, tata letak editorial, dan prototipe interaktif yang nyaman dilihat.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-sm pt-sm">
+            <span class="bg-surface-card text-on-secondary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Figma</span>
+            <span class="bg-surface-card text-on-secondary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Design System</span>
+            <span class="bg-surface-card text-on-secondary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">UI/UX</span>
+            <span class="bg-surface-card text-on-secondary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Prototyping</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Web & Database (Sky Blue) -->
+        <article class="bg-clear-sky text-deep-ocean rounded-lg p-lg h-full flex flex-col justify-between gap-lg transition-transform duration-state-change ease-state-change hover:-translate-y-1.5">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-card text-deep-ocean">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">code</span>
+              </span>
+              <span class="font-label text-label text-deep-ocean uppercase tracking-widest" data-design-text-token="label">02 / TEKNIS</span>
+            </div>
+
+            <h3 class="font-body text-headline-md text-deep-ocean" data-design-text-token="headline-md">Web &amp; Database</h3>
+
+            <p class="font-body text-body-md text-deep-ocean text-pretty" data-design-text-token="body-md">
+              Mengubah desain menjadi halaman web responsif dengan kode rapi serta struktur data yang terorganisir.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-sm pt-sm">
+            <span class="bg-surface-card text-deep-ocean px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">HTML &amp; CSS</span>
+            <span class="bg-surface-card text-deep-ocean px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Tailwind CSS</span>
+            <span class="bg-surface-card text-deep-ocean px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">JavaScript</span>
+            <span class="bg-surface-card text-deep-ocean px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">SQL</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Penulisan (Matcha) -->
+        <article class="bg-tertiary text-on-tertiary rounded-lg p-lg h-full flex flex-col justify-between gap-lg transition-transform duration-state-change ease-state-change hover:-translate-y-1.5">
+          <div class="flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-card text-on-tertiary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">edit_note</span>
+              </span>
+              <span class="font-label text-label text-on-tertiary uppercase tracking-widest" data-design-text-token="label">03 / NARASI</span>
+            </div>
+
+            <h3 class="font-body text-headline-md text-on-tertiary" data-design-text-token="headline-md">Penulisan</h3>
+
+            <p class="font-body text-body-md text-on-tertiary text-pretty" data-design-text-token="body-md">
+              Menulis microcopy antarmuka yang ramah, studi kasus proyek, dan esai ringan seputar dunia digital.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-sm pt-sm">
+            <span class="bg-surface-card text-on-tertiary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">UX Writing</span>
+            <span class="bg-surface-card text-on-tertiary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Artikel Tech</span>
+            <span class="bg-surface-card text-on-tertiary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Studi Kasus</span>
+            <span class="bg-surface-card text-on-tertiary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">Microcopy</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Wave Divider: Deep Ocean -> Cream -->
+  <div aria-hidden="true" class="bg-deep-ocean w-full leading-none">
+    <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-14 block" preserveAspectRatio="none">
+      <path d="M0 28C260 4 540 50 820 26C1080 4 1280 44 1440 22V56H0V28Z" fill="#FFF8E7"></path>
+      <path d="M0 28C260 4 540 50 820 26C1080 4 1280 44 1440 22" stroke="#8CC1E9" stroke-opacity="0.35" stroke-width="1.25"></path>
+    </svg>
+  </div>
+
+  <!-- 03 Karya (Cream Background + Filter Pills + 3-Column Project Grid) -->
+  <section id="karya" class="bg-surface text-on-surface w-full">
+    <div class="max-w-6xl mx-auto px-lg py-section flex flex-col gap-xl">
+      <!-- Header & Filter Pills -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+        <div class="flex items-baseline gap-md">
+          <span class="font-display text-headline-lg text-primary leading-none" data-design-text-token="headline-lg">03</span>
+          <h2 class="font-headline text-headline-lg text-on-surface leading-none" data-design-text-token="headline-lg">KARYA</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filter kategori karya">
+          <button type="button" data-filter="all" aria-pressed="true" class="karya-filter-btn bg-primary text-on-primary px-md py-sm rounded-full font-label text-label uppercase tracking-widest transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label">Semua</span>
+          </button>
+          <button type="button" data-filter="desain" aria-pressed="false" class="karya-filter-btn bg-surface-card text-on-surface border border-clay hover:bg-cream px-md py-sm rounded-full font-label text-label uppercase tracking-widest transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label">Desain</span>
+          </button>
+          <button type="button" data-filter="web" aria-pressed="false" class="karya-filter-btn bg-surface-card text-on-surface border border-clay hover:bg-cream px-md py-sm rounded-full font-label text-label uppercase tracking-widest transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label">Web</span>
+          </button>
+          <button type="button" data-filter="tulisan" aria-pressed="false" class="karya-filter-btn bg-surface-card text-on-surface border border-clay hover:bg-cream px-md py-sm rounded-full font-label text-label uppercase tracking-widest transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span data-design-text-token="label">Tulisan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Project Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-stretch">
+        <!-- Project 1: Desain -->
+        <article data-category="desain" class="karya-card bg-surface-card border border-clay rounded-lg overflow-hidden h-full flex flex-col justify-between transition-transform duration-state-change ease-state-change hover:-translate-y-1.5">
+          <div>
+            <div class="aspect-[4/3] w-full overflow-hidden bg-cream">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDE0cnn0ZaiEqg0vQwCTTbYCCjQGrwWkYWROUfxO4lKsWBOZg2nDlrR1mKHogV_qUPIf_uPdg8IX8uoyppPCTOpOdlqRVzIP6Bi2uaEhY3bCMIYyTxgtLhpJX852vR5td6sQDZ5nddmdFSG3WHhZrzsSue18Rd9EBxnnjbI9oTu8LeNv9oSGvocFRKb71lV3b-ykK8cJqxFXZwVze5brLPgJjhjGTDkXrEXv97CKSfInKxlzLme8Q2FWI" alt="Pratinjau proyek desain antarmuka Sajiwa" class="w-full h-full object-cover" data-stitch-original-src="c6fe557f5ee0b740===../../images/karya_desain_ui.jpg">
+            </div>
+
+            <div class="p-lg flex flex-col items-start gap-sm">
+              <span class="inline-flex items-center bg-secondary text-on-secondary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">
+                Desain
+              </span>
+              <h3 class="font-body text-headline-md text-on-surface pt-xs" data-design-text-token="headline-md">
+                Sajiwa — Aplikasi Katering
+              </h3>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                Merancang ulang alur pesan menu harian agar lebih ringkas dan nyaman dilihat.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-lg pb-lg pt-sm border-t border-clay/60 flex items-center justify-between">
+            <span class="font-label text-label text-primary uppercase tracking-widest" data-design-text-token="label">
+              Peran: UI/UX Designer
+            </span>
+            <span class="material-symbols-outlined text-body-lg text-on-surface" aria-hidden="true">arrow_outward</span>
+          </div>
+        </article>
+
+        <!-- Project 2: Web -->
+        <article data-category="web" class="karya-card bg-surface-card border border-clay rounded-lg overflow-hidden h-full flex flex-col justify-between transition-transform duration-state-change ease-state-change hover:-translate-y-1.5">
+          <div>
+            <div class="aspect-[4/3] w-full overflow-hidden bg-cream">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAnEu-NsIbxZqK6en8FZ_ONWU8BTxvVPf2I8pIEphSMSb-7eMgOBImR6N1TysoybvFCSgP6njnYaOp5lsbL1Cag97Ssr_XdyDlJHaTj4gxUAvPIlR6hVoqwxGBCAw4jfdjzzYBhGt01TR1d2eRy-3qNUgD5HM48ngFcGueuDQT1pTjB-BfaePLRz1kxhhcpSyuFgnLJ4uVD94J6lnAvI-OfgC6dF8jTD6ySPRNkrtpmP8iC45jEr_8h" alt="Pratinjau proyek web RuangBaca" class="w-full h-full object-cover" data-stitch-original-src="6e15bc2515121c34===../../images/karya_web_app.jpg">
+            </div>
+
+            <div class="p-lg flex flex-col items-start gap-sm">
+              <span class="inline-flex items-center bg-clear-sky text-deep-ocean px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">
+                Web
+              </span>
+              <h3 class="font-body text-headline-md text-on-surface pt-xs" data-design-text-token="headline-md">
+                RuangBaca — Katalog Buku
+              </h3>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                Web katalog perpustakaan kampus dengan pencarian cepat dan filter kategori.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-lg pb-lg pt-sm border-t border-clay/60 flex items-center justify-between">
+            <span class="font-label text-label text-primary uppercase tracking-widest" data-design-text-token="label">
+              Peran: Frontend Developer
+            </span>
+            <span class="material-symbols-outlined text-body-lg text-on-surface" aria-hidden="true">arrow_outward</span>
+          </div>
+        </article>
+
+        <!-- Project 3: Tulisan -->
+        <article data-category="tulisan" class="karya-card bg-surface-card border border-clay rounded-lg overflow-hidden h-full flex flex-col justify-between transition-transform duration-state-change ease-state-change hover:-translate-y-1.5">
+          <div>
+            <div class="aspect-[4/3] w-full overflow-hidden bg-cream">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5kCY-OVUdh1Ky5Tl7sx7Xm47YR4ZWQcJXk8QlrY3gYIXwARdZpxli-BliDjseAPtL5u0HfdyqlH0NQiB58tQ3OfBJnxaEHZpHGx1S-6kg7ggAuGu4UBtB6YCal1C_gPemPZuRzcuFsNFtVChvzcomLl_k4zkAVAX2EdE0LwmvsfwkOYO48x_mbrxxciDvP4zyKKZixBchpmnQnGfC9S0TXJBTEF8KcbwV4_hay0nLLzAiDSP2KbGVWS-hXM6UFh1vlg" alt="Pratinjau proyek tulisan Catatan Desain" class="w-full h-full object-cover" data-stitch-original-src="0c571dad167185a8===../../images/karya_tulisan_editorial.jpg">
+            </div>
+
+            <div class="p-lg flex flex-col items-start gap-sm">
+              <span class="inline-flex items-center bg-tertiary text-on-tertiary px-md py-xs rounded-full font-label text-label uppercase tracking-widest" data-design-text-token="label">
+                Tulisan
+              </span>
+              <h3 class="font-body text-headline-md text-on-surface pt-xs" data-design-text-token="headline-md">
+                Catatan Desain: Mikrocopy
+              </h3>
+              <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                Seri esai santai tentang cara membuat teks tombol dan pesan error lebih ramah.
+              </p>
+            </div>
+          </div>
+
+          <div class="px-lg pb-lg pt-sm border-t border-clay/60 flex items-center justify-between">
+            <span class="font-label text-label text-primary uppercase tracking-widest" data-design-text-token="label">
+              Peran: UX Writer
+            </span>
+            <span class="material-symbols-outlined text-body-lg text-on-surface" aria-hidden="true">arrow_outward</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Wave Divider: Cream -> Deep Ocean -->
+  <div aria-hidden="true" class="bg-surface w-full leading-none">
+    <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-14 block" preserveAspectRatio="none">
+      <path d="M0 24C280 52 560 4 840 28C1100 50 1280 14 1440 26V56H0V24Z" fill="#12284B"></path>
+      <path d="M0 24C280 52 560 4 840 28C1100 50 1280 14 1440 26" stroke="#8CC1E9" stroke-opacity="0.35" stroke-width="1.25"></path>
+    </svg>
+  </div>
+
+  <!-- 04 Tulisan (Deep Ocean Background + Clean Editorial List) -->
+  <section id="tulisan" class="bg-deep-ocean text-cream w-full">
+    <div class="max-w-6xl mx-auto px-lg py-section flex flex-col gap-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+        <div class="flex items-baseline gap-md">
+          <span class="font-display text-headline-lg text-tertiary leading-none" data-design-text-token="headline-lg">04</span>
+          <h2 class="font-headline text-headline-lg text-cream leading-none" data-design-text-token="headline-lg">TULISAN</h2>
+        </div>
+
+        <p class="font-body text-body-md text-cream max-w-md text-pretty" data-design-text-token="body-md">
+          Catatan ringan seputar desain antarmuka, kode frontend, dan proses belajar di dunia produk digital.
+        </p>
+      </div>
+
+      <!-- Clean List: Date, Title, Reading Time, Arrow -->
+      <div class="divide-y divide-cream/15 border-y border-cream/15">
+        <a href="#tulisan" class="group py-lg px-md -mx-md rounded-md flex flex-col md:flex-row md:items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:bg-cream/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-sm md:gap-xl">
+            <time datetime="2026-12-12" class="font-label text-label text-secondary uppercase tracking-widest w-32 shrink-0" data-design-text-token="label">
+              12 Des 2026
+            </time>
+            <h3 class="font-body text-headline-md text-cream group-hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="headline-md">
+              Mengapa Microcopy Kecil Menentukan Rasa Sebuah Produk
+            </h3>
+          </div>
+
+          <div class="flex items-center justify-between md:justify-end gap-lg shrink-0">
+            <span class="font-label text-label text-cream/80 uppercase tracking-widest" data-design-text-token="label">
+              4 mnt baca
+            </span>
+            <span class="material-symbols-outlined text-headline-md text-tertiary transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+              arrow_outward
+            </span>
+          </div>
+        </a>
+
+        <a href="#tulisan" class="group py-lg px-md -mx-md rounded-md flex flex-col md:flex-row md:items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:bg-cream/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-sm md:gap-xl">
+            <time datetime="2026-11-28" class="font-label text-label text-secondary uppercase tracking-widest w-32 shrink-0" data-design-text-token="label">
+              28 Nov 2026
+            </time>
+            <h3 class="font-body text-headline-md text-cream group-hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="headline-md">
+              Menjaga Konsistensi Token Warna di Tailwind CSS
+            </h3>
+          </div>
+
+          <div class="flex items-center justify-between md:justify-end gap-lg shrink-0">
+            <span class="font-label text-label text-cream/80 uppercase tracking-widest" data-design-text-token="label">
+              6 mnt baca
+            </span>
+            <span class="material-symbols-outlined text-headline-md text-tertiary transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+              arrow_outward
+            </span>
+          </div>
+        </a>
+
+        <a href="#tulisan" class="group py-lg px-md -mx-md rounded-md flex flex-col md:flex-row md:items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:bg-cream/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-sm md:gap-xl">
+            <time datetime="2026-11-10" class="font-label text-label text-secondary uppercase tracking-widest w-32 shrink-0" data-design-text-token="label">
+              10 Nov 2026
+            </time>
+            <h3 class="font-body text-headline-md text-cream group-hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="headline-md">
+              Belajar Grid Editorial dari Majalah Cetak ke Layar Web
+            </h3>
+          </div>
+
+          <div class="flex items-center justify-between md:justify-end gap-lg shrink-0">
+            <span class="font-label text-label text-cream/80 uppercase tracking-widest" data-design-text-token="label">
+              5 mnt baca
+            </span>
+            <span class="material-symbols-outlined text-headline-md text-tertiary transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+              arrow_outward
+            </span>
+          </div>
+        </a>
+
+        <a href="#tulisan" class="group py-lg px-md -mx-md rounded-md flex flex-col md:flex-row md:items-center justify-between gap-md transition-colors duration-state-change ease-state-change hover:bg-cream/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream">
+          <div class="flex flex-col sm:flex-row sm:items-baseline gap-sm md:gap-xl">
+            <time datetime="2026-10-22" class="font-label text-label text-secondary uppercase tracking-widest w-32 shrink-0" data-design-text-token="label">
+              22 Okt 2026
+            </time>
+            <h3 class="font-body text-headline-md text-cream group-hover:text-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="headline-md">
+              Catatan Magang Pertama: Menjembatani Figma dan Kode
+            </h3>
+          </div>
+
+          <div class="flex items-center justify-between md:justify-end gap-lg shrink-0">
+            <span class="font-label text-label text-cream/80 uppercase tracking-widest" data-design-text-token="label">
+              7 mnt baca
+            </span>
+            <span class="material-symbols-outlined text-headline-md text-tertiary transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+              arrow_outward
+            </span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Wave Divider: Deep Ocean -> Cream -->
+  <div aria-hidden="true" class="bg-deep-ocean w-full leading-none">
+    <svg viewBox="0 0 1440 56" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-14 block" preserveAspectRatio="none">
+      <path d="M0 28C260 4 540 50 820 26C1080 4 1280 44 1440 22V56H0V28Z" fill="#FFF8E7"></path>
+      <path d="M0 28C260 4 540 50 820 26C1080 4 1280 44 1440 22" stroke="#8CC1E9" stroke-opacity="0.35" stroke-width="1.25"></path>
+    </svg>
+  </div>
+
+  <!-- 05 Kontak (Large Blue-to-Pink Gradient Panel) -->
+  <section id="kontak" class="bg-surface text-on-surface w-full">
+    <div class="max-w-6xl mx-auto px-lg py-section">
+      <div class="kontak-gradient-panel rounded-lg p-lg md:p-xl shadow-xl flex flex-col gap-xl">
+        <div class="flex flex-col gap-md max-w-2xl">
+          <div class="flex items-baseline gap-md">
+            <span class="font-display text-headline-lg text-secondary leading-none" data-design-text-token="headline-lg">05</span>
+            <h2 class="font-headline text-headline-lg text-cream leading-none" data-design-text-token="headline-lg">KONTAK</h2>
+          </div>
+
+          <p class="font-body text-headline-md text-cream text-pretty" data-design-text-token="headline-md">
+            Punya ide seru, proyek kolaborasi, atau lowongan magang? Yuk ngobrol!
+          </p>
+
+          <p class="font-body text-body-md text-cream/90 text-pretty" data-design-text-token="body-md">
+            Aku selalu terbuka untuk diskusi soal UI/UX, pengembangan web, atau penulisan konten digital.
+          </p>
+        </div>
+
+        <!-- Contact Channels: Email, LinkedIn, GitHub, Behance -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
+          <a href="mailto:rahma.desain@email.com" class="group bg-surface-card text-on-surface rounded-md p-md flex items-center justify-between gap-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary text-on-secondary shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">mail</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label text-primary uppercase tracking-widest" data-design-text-token="label">Email</span>
+                <span class="font-body text-body-md text-on-surface font-semibold truncate" data-design-text-token="body-md">rahma@email.id</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-lg text-on-surface shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">arrow_outward</span>
+          </a>
+
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="group bg-surface-card text-on-surface rounded-md p-md flex items-center justify-between gap-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-clear-sky text-deep-ocean shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">work</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label text-primary uppercase tracking-widest" data-design-text-token="label">LinkedIn</span>
+                <span class="font-body text-body-md text-on-surface font-semibold truncate" data-design-text-token="body-md">/in/rahma-id</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-lg text-on-surface shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">arrow_outward</span>
+          </a>
+
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="group bg-surface-card text-on-surface rounded-md p-md flex items-center justify-between gap-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-tertiary text-on-tertiary shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">code</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label text-primary uppercase tracking-widest" data-design-text-token="label">GitHub</span>
+                <span class="font-body text-body-md text-on-surface font-semibold truncate" data-design-text-token="body-md">@rahma-dev</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-lg text-on-surface shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">arrow_outward</span>
+          </a>
+
+          <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="group bg-surface-card text-on-surface rounded-md p-md flex items-center justify-between gap-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream">
+            <div class="flex items-center gap-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary text-on-secondary shrink-0">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">palette</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label text-primary uppercase tracking-widest" data-design-text-token="label">Behance</span>
+                <span class="font-body text-body-md text-on-surface font-semibold truncate" data-design-text-token="body-md">/rahma-ui</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-body-lg text-on-surface shrink-0 transition-transform duration-state-change ease-state-change group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simple Footer -->
+  <footer class="bg-surface text-on-surface border-t border-clay w-full">
+    <div class="max-w-6xl mx-auto px-lg py-lg flex flex-col sm:flex-row items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <span class="font-display text-headline-md text-on-surface tracking-wider leading-none" data-design-text-token="headline-md">RAHMA</span>
+        <span class="font-body text-label text-on-surface/80" data-design-text-token="label">
+          © 2026 Rahma. Dibuat dengan kopi, kode, dan catatan desain.
+        </span>
+      </div>
+
+      <a href="#" class="inline-flex items-center gap-xs font-label text-label text-primary uppercase tracking-widest hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+        <span data-design-text-token="label">Kembali ke atas</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_upward</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.karya-filter-btn');
+      const cards = document.querySelectorAll('.karya-card');
+      const activeClasses = ['bg-primary', 'text-on-primary'];
+      const inactiveClasses = ['bg-surface-card', 'text-on-surface', 'border', 'border-clay', 'hover:bg-cream'];
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          buttons.forEach((b) => {
+            const isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            if (isSelected) {
+              b.classList.remove(...inactiveClasses);
+              b.classList.add(...activeClasses);
+            } else {
+              b.classList.remove(...activeClasses);
+              b.classList.add(...inactiveClasses);
+            }
+          });
+
+          cards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
