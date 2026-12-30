@@ -83,27 +83,27 @@ export function ProjectThumbnail({ visualId, compact = false }: ProjectThumbnail
       >
         <div className="flex items-center justify-between text-[11px] font-semibold text-deep-ocean/75">
           <span>Pengajuan Beasiswa</span>
-          <span className="text-primary">Mandiri · Tugas</span>
+          <span className="text-primary">Mandiri · RPL</span>
         </div>
 
         <div className="bg-surface-card rounded-xl p-3 border border-clay/80 shadow-sm flex flex-col gap-2">
           <div className="flex items-center justify-between border-b border-clay/60 pb-1.5">
-            <span className="text-[11px] font-bold">Formulir Pendaftaran</span>
-            <span className="text-[10px] font-semibold text-leaf">Layanan Web</span>
+            <span className="text-[11px] font-bold">FR-08 · Validasi IPK</span>
+            <span className="text-[10px] font-semibold text-leaf">Real-time</span>
           </div>
           <div className="flex flex-col gap-1.5">
             <div className="h-2.5 w-full rounded bg-clear-sky/35" />
             <div className="h-2.5 w-4/5 rounded bg-secondary/45" />
             <div className="flex justify-end pt-1">
               <span className="px-2.5 py-1 rounded-full bg-primary text-on-primary text-[9px] font-semibold">
-                Ajukan Berkas
+                Cek IPK Minimum
               </span>
             </div>
           </div>
         </div>
 
         <div className="flex items-center justify-between text-[11px] font-medium text-deep-ocean/70">
-          <span>Sistem layanan pengajuan</span>
+          <span>Tugas Rekayasa Perangkat Lunak</span>
           <span className="tabular-nums">2026</span>
         </div>
       </div>

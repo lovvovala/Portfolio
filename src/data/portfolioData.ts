@@ -61,10 +61,12 @@ export interface DesignGalleryItem {
 export interface WebDirectoryItem {
   id: string;
   title: string;
-  projectType: 'Kelompok' | 'Mandiri' | 'Mandiri · Tugas';
+  projectType: 'Kelompok' | 'Mandiri' | 'Mandiri · Tugas' | 'Mandiri · Tugas RPL';
   description: string;
   url: string;
   urlLabel: string;
+  readmeUrl?: string;
+  readmeLabel?: string;
 }
 
 export interface WritingWorkItem {
@@ -89,7 +91,7 @@ export interface ProjectItem {
   subtitle: string;
   categories: ProjectCategory[];
   categoryLabel: string;
-  projectType?: 'Kelompok' | 'Mandiri' | 'Mandiri · Tugas';
+  projectType?: 'Kelompok' | 'Mandiri' | 'Mandiri · Tugas' | 'Mandiri · Tugas RPL';
   role: string;
   year: string;
   period: string;
@@ -397,8 +399,9 @@ export const WEB_LINKS: WebDirectoryItem[] = [
   {
     id: 'web-beasiswa',
     title: 'Pengajuan Beasiswa',
-    projectType: 'Mandiri · Tugas',
-    description: 'Sistem layanan pengajuan beasiswa berbasis web.',
+    projectType: 'Mandiri · Tugas RPL',
+    description:
+      'Tugas Rekayasa Perangkat Lunak, fokus pada FR-08: validasi IPK minimum secara real-time di formulir pengajuan beasiswa.',
     url: 'https://pengajuan-beasiswa.ai.studio/',
     urlLabel: 'Buka Pengajuan Beasiswa',
   },
@@ -447,21 +450,23 @@ export const WRITING_WORKS: WritingWorkItem[] = [
   },
   {
     id: 'write-ecopalm',
-    title: 'Dokumen Konsep EcoPalm Insight (AI & IoT Platform)',
-    context: 'System & Dashboard Designer',
+    title: 'EcoPalm Insight',
+    context: 'LKTI · Penggagas ide, System & Dashboard Designer',
     period: 'Mei 2026',
+    projectType: 'Kelompok',
     description:
-      'Rancangan konsep dashboard, alur data, Early Warning System, dan Sustainability Scoreboard untuk kepatuhan ISPO/RSPO (4 Besar dari 11 karya).',
+      'AI & IoT Platform Concept untuk kepatuhan ISPO/RSPO. Prestasi: 4 besar dari 11 karya.',
     url: 'https://drive.google.com/file/d/1phtr8zwMKwV2Z10uneppw-22CmSGAkOt/view',
     urlLabel: 'Lihat dokumen',
   },
   {
     id: 'write-smartshrimp',
-    title: 'Dokumen Arsitektur SmartShrimpWaste (IoT Closed-Loop)',
-    context: 'System Architecture Designer',
+    title: 'SmartShrimpWaste',
+    context: 'LKTI · Penggagas ide, System Architecture Designer',
     period: 'Nov 2025',
+    projectType: 'Kelompok',
     description:
-      'Perancangan arsitektur sistem dan alur data deteksi amonia/nitrit tambak udang di Kebumen (6 Besar dari 18 karya).',
+      'IoT Closed-Loop System Concept deteksi amonia/nitrit tambak udang di Kebumen. Prestasi: 6 besar dari 18 karya.',
     url: 'https://drive.google.com/file/d/1yUE0f91rGxainyzZ164JE9XhaignPS0M/view',
     urlLabel: 'Lihat dokumen',
   },
@@ -519,36 +524,35 @@ export const PROJECTS: ProjectItem[] = [
     id: 'pengajuan-beasiswa',
     visualId: 'beasiswa',
     title: 'Pengajuan Beasiswa',
-    subtitle: 'Sistem Layanan Pengajuan Beasiswa Berbasis Web',
+    subtitle: 'Tugas Rekayasa Perangkat Lunak — Fokus pada FR-08',
     categories: ['web'],
     categoryLabel: 'Web',
-    projectType: 'Mandiri · Tugas',
-    role: 'Pengembang Mandiri',
+    projectType: 'Mandiri · Tugas RPL',
+    role: 'Pengembang Mandiri (Fokus FR-08)',
     year: '2026',
     period: '2026',
-    context: 'Proyek Mandiri Tugas',
-    highlight: 'Mandiri · Layanan pengajuan web',
+    context: 'Tugas Rekayasa Perangkat Lunak',
+    highlight: 'FR-08 · Validasi IPK minimum real-time',
     summary:
-      'Sistem layanan pengajuan beasiswa berbasis web untuk memudahkan alur pendaftaran dan pengelolaan berkas.',
+      'Tugas Rekayasa Perangkat Lunak, fokus pada FR-08: validasi IPK minimum secara real-time di formulir pengajuan beasiswa.',
     problem:
-      'Proses pendaftaran dan pengecekan layanan beasiswa memerlukan antarmuka terstruktur agar calon penerima dapat mengakses informasi dan mengajukan permohonan secara praktis.',
+      'Pada formulir pengajuan beasiswa, pengguna perlu langsung mengetahui apakah nilai IPK yang dimasukkan sudah memenuhi batas minimum sebelum formulir dikirim.',
     process: [
-      'Menyusun alur pengajuan beasiswa dari pengisian data hingga ringkasan status pengajuan.',
-      'Merancang tampilan antarmuka web yang jelas dan mudah digunakan secara mandiri.',
-      'Mempublikasikan aplikasi web agar dapat diakses langsung melalui tautan demo.',
+      'Memfokuskan implementasi pada kebutuhan fungsional FR-08 terkait validasi IPK minimum secara real-time.',
+      'Menampilkan umpan balik validasi langsung di formulir pengajuan beasiswa sesuai input pengguna.',
+      'Mendokumentasikan fokus pengerjaan FR-08 melalui README di repositori GitHub.',
     ],
     outcomes: [
-      'Layanan pengajuan beasiswa tersedia dalam antarmuka web interaktif yang siap diuji coba.',
-      'Alur informasi dan formulir pengajuan tersusun ringkas dalam satu platform.',
+      'Validasi IPK minimum berjalan real-time langsung pada formulir pengajuan beasiswa.',
+      'Cakupan tugas FR-08 terdokumentasi jelas pada repositori GitHub.',
     ],
     deliverables: [
-      'Aplikasi web layanan pengajuan beasiswa',
-      'Antarmuka formulir dan alur pengajuan',
-      'Publikasi tautan akses web',
+      'Implementasi FR-08: validasi IPK minimum secara real-time',
+      'Dokumentasi README pada repositori GitHub',
     ],
-    tools: ['Web App', 'UI Design', 'Formulir Web'],
-    liveUrl: 'https://pengajuan-beasiswa.ai.studio/',
-    liveLabel: 'Buka Pengajuan Beasiswa',
+    tools: ['Web Form', 'Validasi Real-time', 'Git/GitHub'],
+    repoUrl: 'https://github.com/lovvovala/RPL-Pengajuan-Beasiswa-',
+    repoLabel: 'Baca README',
   },
   {
     id: 'celengin',
@@ -785,12 +789,12 @@ export const PROJECTS: ProjectItem[] = [
     title: 'EcoPalm Insight',
     subtitle: 'AI & IoT Platform Concept untuk Kepatuhan ISPO/RSPO',
     categories: ['desain'],
-    categoryLabel: 'Desain Sistem',
-    role: 'System & Dashboard Designer',
+    categoryLabel: 'Kelompok · LKTI',
+    role: 'Penggagas ide, System & Dashboard Designer',
     year: '2026',
     period: 'Mei 2026',
-    context: 'Kompetisi Inovasi — 4 Besar dari 11 Karya',
-    highlight: '4 Besar dari 11 karya',
+    context: 'LKTI — 4 besar dari 11 karya',
+    highlight: '4 besar dari 11 karya',
     summary:
       'Konsep dashboard, Early Warning System, dan Sustainability Scoreboard untuk kepatuhan ISPO/RSPO.',
     problem:
@@ -801,7 +805,7 @@ export const PROJECTS: ProjectItem[] = [
       'Menyusun tata letak Sustainability Scoreboard agar progres kepatuhan ISPO/RSPO terbaca dalam sekali lihat.',
     ],
     outcomes: [
-      'Berhasil masuk 4 Besar dari total 11 karya yang berkompetisi.',
+      'Prestasi: 4 besar dari 11 karya.',
       'Konsep visual dashboard menyajikan hierarki peringatan dan metrik kepatuhan secara terstruktur.',
     ],
     deliverables: [
@@ -819,12 +823,12 @@ export const PROJECTS: ProjectItem[] = [
     title: 'SmartShrimpWaste',
     subtitle: 'IoT Closed-Loop System Concept — Tambak Udang Kebumen',
     categories: ['desain'],
-    categoryLabel: 'Desain Sistem',
-    role: 'System Architecture Designer',
+    categoryLabel: 'Kelompok · LKTI',
+    role: 'Penggagas ide, System Architecture Designer',
     year: '2025',
     period: 'Nov 2025',
-    context: 'Kompetisi Inovasi — 6 Besar dari 18 Karya',
-    highlight: '6 Besar dari 18 karya',
+    context: 'LKTI — 6 besar dari 18 karya',
+    highlight: '6 besar dari 18 karya',
     summary:
       'Arsitektur sistem dan alur data deteksi amonia/nitrit tambak udang di Kebumen.',
     problem:
@@ -835,7 +839,7 @@ export const PROJECTS: ProjectItem[] = [
       'Menyusun dokumentasi visual arsitektur untuk presentasi kompetisi.',
     ],
     outcomes: [
-      'Berhasil masuk 6 Besar dari total 18 karya peserta.',
+      'Prestasi: 6 besar dari 18 karya.',
       'Diagram arsitektur menjelaskan integrasi sensor, pemrosesan data, dan siklus tertutup secara runtut.',
     ],
     deliverables: [
@@ -950,55 +954,39 @@ export const ARTICLES: ArticleItem[] = [
   },
   {
     id: 'ecopalm-dashboard-note',
-    dateISO: '2026-05-20',
+    dateISO: '2026-05',
     dateLabel: 'Mei 2026',
-    title: 'Merancang Dashboard EcoPalm Insight untuk Kepatuhan ISPO/RSPO',
-    readTime: '4 mnt baca',
-    topic: 'Desain Sistem & Dashboard',
+    title: 'EcoPalm Insight',
+    readTime: '4 besar dari 11 karya',
+    topic: 'LKTI · Kelompok',
     excerpt:
-      'Bagaimana menyederhanakan alur data IoT dan peringatan dini ke dalam satu Sustainability Scoreboard yang mudah dibaca.',
+      'AI & IoT Platform Concept untuk kepatuhan ISPO/RSPO. Peran: Penggagas ide, System & Dashboard Designer.',
     paragraphs: [
-      'Saat menyusun konsep EcoPalm Insight sebagai System & Dashboard Designer, tantangan terbesarnya adalah menampilkan banyak indikator keberlanjutan tanpa membuat pengambil keputusan kewalahan.',
-      'Solusi kami berangkat dari kebutuhan inti: indikator mana yang perlu segera ditindaklanjuti (Early Warning System) dan bagaimana posisi kepatuhan secara menyeluruh (Sustainability Scoreboard).',
+      'EcoPalm Insight adalah karya kelompok kategori LKTI yang merancang konsep dashboard, alur data, Early Warning System, dan Sustainability Scoreboard untuk kepatuhan ISPO/RSPO.',
+      'Peran dalam tim: Penggagas ide, System & Dashboard Designer. Prestasi: 4 besar dari 11 karya.',
     ],
-    sections: [
-      {
-        heading: 'Menyusun prioritas visual peringatan dini',
-        body: [
-          'Peringatan risiko diletakkan paling mudah terlihat dengan konteks singkat sehingga tim lapangan tahu langkah verifikasi apa yang harus dilakukan lebih dahulu.',
-        ],
-      },
-    ],
-    takeaway:
-      'Dashboard yang baik membantu pengguna mengambil keputusan lebih cepat, bukan sekadar menampilkan angka sebanyak mungkin.',
+    sections: [],
+    takeaway: 'Prestasi: 4 besar dari 11 karya.',
     externalUrl: 'https://drive.google.com/file/d/1phtr8zwMKwV2Z10uneppw-22CmSGAkOt/view',
-    externalLabel: 'Buka dokumen EcoPalm Insight',
+    externalLabel: 'Lihat dokumen',
   },
   {
     id: 'smartshrimp-architecture-note',
-    dateISO: '2025-11-18',
+    dateISO: '2025-11',
     dateLabel: 'Nov 2025',
-    title: 'Arsitektur Closed-Loop SmartShrimpWaste untuk Tambak Udang Kebumen',
-    readTime: '4 mnt baca',
-    topic: 'Arsitektur Sistem & IoT',
+    title: 'SmartShrimpWaste',
+    readTime: '6 besar dari 18 karya',
+    topic: 'LKTI · Kelompok',
     excerpt:
-      'Pembelajaran merancang alur data deteksi amonia dan nitrit dalam siklus tertutup hingga meraih 6 Besar dari 18 karya.',
+      'IoT Closed-Loop System Concept deteksi amonia/nitrit tambak udang di Kebumen. Peran: Penggagas ide, System Architecture Designer.',
     paragraphs: [
-      'Proyek konsep SmartShrimpWaste lahir dari perhatian pada pengelolaan kualitas air tambak udang di Kebumen, khususnya pemantauan amonia dan nitrit.',
-      'Sebagai System Architecture Designer, aku memetakan bagaimana data dari titik sensor mengalir ke pemantauan hingga mendukung siklus tertutup pengolahan limbah.',
+      'SmartShrimpWaste adalah karya kelompok kategori LKTI yang merancang arsitektur sistem dan alur data deteksi amonia/nitrit tambak udang di Kebumen.',
+      'Peran dalam tim: Penggagas ide, System Architecture Designer. Prestasi: 6 besar dari 18 karya.',
     ],
-    sections: [
-      {
-        heading: 'Menjaga diagram tetap mudah dijelaskan',
-        body: [
-          'Arsitektur yang baik harus bisa dipahami baik oleh rekan teknis maupun juri non-teknis. Memisahkan lapisan input sensor, pemrosesan, dan umpan balik membuat alur kerja langsung terasa logis.',
-        ],
-      },
-    ],
-    takeaway:
-      'Kejelasan alur data sama pentingnya dengan kecanggihan teknologi yang diusulkan dalam sebuah karya inovasi.',
+    sections: [],
+    takeaway: 'Prestasi: 6 besar dari 18 karya.',
     externalUrl: 'https://drive.google.com/file/d/1yUE0f91rGxainyzZ164JE9XhaignPS0M/view',
-    externalLabel: 'Buka dokumen SmartShrimpWaste',
+    externalLabel: 'Lihat dokumen',
   },
 ];
 
