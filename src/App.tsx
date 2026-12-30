@@ -130,7 +130,7 @@ export default function App() {
         isOpen={contactOpen}
         defaultTopic={contactTopic}
         onClose={() => setContactOpen(false)}
-        onSubmitted={(name) => showToast(`Terima kasih, ${name}! Pesanmu tercatat.`)}
+        onSubmitted={(name) => showToast(`Terima kasih, ${name}! Pesanmu terkirim.`)}
       />
 
       {toast && (
